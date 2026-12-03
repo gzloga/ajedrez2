@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#0f766e">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Ajedrez Paso">
-  <meta name="description" content="Aprende a jugar al ajedrez desde cero hasta nivel intermedio paso a paso desde tu móvil.">
-  <title>Ajedrez Paso a Paso</title>
+  <meta name="apple-mobile-web-app-title" content="Chess Combat">
+  <meta name="description" content="Chess Combat: aprende a jugar al ajedrez desde cero hasta nivel intermedio paso a paso desde tu móvil.">
+  <title>Chess Combat — Ajedrez Paso a Paso</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
@@ -16,12 +16,23 @@
 </head>
 <body>
   <div id="app" class="app-shell">
+    <!-- Portada inicial -->
+    <section id="cover-screen" class="cover-screen" aria-label="Portada de Chess Combat">
+      <div id="cover-art-tap" class="cover-art-wrap" role="button" tabindex="0" aria-label="Entrar a la aplicación">
+        <img src="./icons/portada.jpg" alt="Portada Chess Combat: Gonzalo contra Cristina" class="cover-art-img">
+      </div>
+      <div class="cover-footer">
+        <button id="btn-cover-learn" type="button" class="btn-3d btn-cover-start">▶ ¡Aprender ahora!</button>
+        <button id="btn-cover-play" type="button" class="btn-3d btn-cover-play">⚔️ Jugar partida</button>
+      </div>
+    </section>
+
     <!-- Barra superior de estado (visible en pestañas principales) -->
     <header id="top-bar" class="top-bar">
-      <div class="brand-pill">
+      <button id="btn-show-cover" type="button" class="brand-pill" aria-label="Ver portada de Chess Combat">
         <span class="brand-icon" aria-hidden="true">♞</span>
-        <span class="brand-name">Ajedrez Paso</span>
-      </div>
+        <span class="brand-name">Chess Combat</span>
+      </button>
       <div class="top-stats">
         <div class="stat-pill stat-streak" title="Racha de días">
           <span>🔥</span>

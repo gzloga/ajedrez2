@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ajedrez-paso-v3';
+const CACHE_NAME = 'ajedrez-paso-v4';
 
 const ASSETS = [
   './',
@@ -15,6 +15,7 @@ const ASSETS = [
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/portada.jpg',
 ];
 
 self.addEventListener('install', (event) => {

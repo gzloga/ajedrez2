@@ -53,6 +53,74 @@ body {
   box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
 }
 
+/* Portada inicial Chess Combat */
+.cover-screen {
+  position: fixed;
+  inset: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at top, #1b1742, #090b1a 75%);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.cover-screen.cover-exit {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.cover-art-wrap {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 6px 6px 0;
+}
+
+.cover-art-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+.cover-footer {
+  padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 10px;
+  background: linear-gradient(180deg, rgba(9, 11, 26, 0), rgba(9, 11, 26, 0.96) 30%);
+}
+
+.btn-cover-start {
+  background: linear-gradient(180deg, #fbbf24, #f59e0b);
+  color: #451a03;
+  box-shadow: 0 4px 0 #b45309;
+}
+
+.btn-cover-start:active {
+  box-shadow: 0 2px 0 #b45309;
+}
+
+.btn-cover-play {
+  background: linear-gradient(180deg, #10b981, #059669);
+  color: #ffffff;
+  box-shadow: 0 4px 0 #065f46;
+}
+
+.btn-cover-play:active {
+  box-shadow: 0 2px 0 #065f46;
+}
+
 /* Barra superior */
 .top-bar {
   position: sticky;
@@ -75,6 +143,10 @@ body {
   font-weight: 800;
   font-size: 1.05rem;
   color: var(--primary);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 
 .brand-icon {

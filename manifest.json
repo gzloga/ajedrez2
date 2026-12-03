@@ -1,6 +1,6 @@
 {
-  "name": "Ajedrez Paso a Paso",
-  "short_name": "Ajedrez Paso",
+  "name": "Chess Combat — Ajedrez Paso a Paso",
+  "short_name": "Chess Combat",
   "description": "Aprende a jugar al ajedrez desde cero hasta nivel intermedio paso a paso en tu móvil.",
   "start_url": "./",
   "scope": "./",

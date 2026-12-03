@@ -63,6 +63,12 @@ let lastLiveGuidance = null;
 
 // Referencias DOM
 const el = {
+  coverScreen: document.getElementById('cover-screen'),
+  coverArtTap: document.getElementById('cover-art-tap'),
+  btnCoverLearn: document.getElementById('btn-cover-learn'),
+  btnCoverPlay: document.getElementById('btn-cover-play'),
+  btnShowCover: document.getElementById('btn-show-cover'),
+
   topBar: document.getElementById('top-bar'),
   bottomNav: document.getElementById('bottom-nav'),
   statStreak: document.getElementById('stat-streak'),
@@ -209,7 +215,34 @@ function setupInstallPrompt() {
   });
 }
 
+function dismissCover(targetTab = 'learn') {
+  if (!el.coverScreen || el.coverScreen.classList.contains('hidden')) return;
+  SoundFX.playSuccess();
+  switchTab(targetTab);
+  el.coverScreen.classList.add('cover-exit');
+  setTimeout(() => {
+    el.coverScreen.classList.add('hidden');
+    el.coverScreen.classList.remove('cover-exit');
+  }, 280);
+}
+
+function openCover() {
+  if (!el.coverScreen) return;
+  el.coverScreen.classList.remove('hidden', 'cover-exit');
+}
+
 function bindEvents() {
+  el.coverArtTap.addEventListener('click', () => dismissCover('learn'));
+  el.coverArtTap.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      dismissCover('learn');
+    }
+  });
+  el.btnCoverLearn.addEventListener('click', () => dismissCover('learn'));
+  el.btnCoverPlay.addEventListener('click', () => dismissCover('play'));
+  el.btnShowCover.addEventListener('click', openCover);
+
   document.querySelectorAll('.nav-tab').forEach((btn) => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
